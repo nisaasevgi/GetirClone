@@ -1,0 +1,17 @@
+
+{
+  "categories": [
+    { "id": 1, "name": "İçecekler", "icon": "cup.and.saucer.fill" },
+    { "id": 2, "name": "Atıştırmalık", "icon": "birthday.cake.fill" },
+    { "id": 3, "name": "Fırından", "icon": "takeoutbag.and.cup.and.straw.fill" }
+  ],
+  "products": [
+    { "id": 1, "name": "Su 0,5 L", "price": 12.5, "categoryId": 1, "stock": 20, "icon": "drop.fill" },
+    { "id": 2, "name": "Kola 1 L", "price": 45.0, "categoryId": 1, "stock": 8, "icon": "bubbles.and.sparkles.fill" },
+    { "id": 3, "name": "Ayran", "price": 22.0, "categoryId": 1, "stock": 3, "icon": "cup.and.saucer.fill" },
+    { "id": 4, "name": "Çikolata", "price": 35.0, "categoryId": 2, "stock": 10, "icon": "square.grid.3x3.fill" },
+    { "id": 5, "name": "Cips", "price": 40.0, "categoryId": 2, "stock": 2, "icon": "leaf.fill" },
+    { "id": 6, "name": "Ekmek", "price": 15.0, "categoryId": 3, "stock": 30, "icon": "takeoutbag.and.cup.and.straw.fill" },
+    { "id": 7, "name": "Simit", "price": 20.0, "categoryId": 3, "stock": 12, "icon": "circle.dotted" }
+  ]
+}
