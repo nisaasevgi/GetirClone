@@ -9,13 +9,15 @@ import SwiftUI
 
 struct ContentView: View {
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        Text("GetirClone")
+            .onAppear {
+                do {
+                    let catalog = try ProductService().loadCatalog()
+                    print("✅ \(catalog.categories.count) kategori, \(catalog.products.count) ürün yüklendi")
+                } catch {
+                    print("❌ Hata: \(error)")
+                }
+            }
     }
 }
 
