@@ -10,24 +10,27 @@ import SwiftUI
 struct ProductListView: View {
     @State private var viewModel: ProductListViewModel
     
+    
+    private let columns = [
+        GridItem(.flexible(), spacing: 15),
+        GridItem(.flexible(), spacing: 15)
+    ]
+    
     init(category: Category){
         self.viewModel = ProductListViewModel(category: category)
     }
+ 
     
     var body: some View {
-        List(viewModel.products) { product in
-            HStack(spacing: 10){
-                Image(systemName: product.icon)
-                    .foregroundStyle(.purple)
-                    .frame(width:30)
-                
-                VStack(alignment: .leading, spacing: 5){
-                    Text(product.name)
-                    Text(product.price, format: .currency(code: "TRY"))
-                        .font(.subheadline)
-                        .foregroundStyle(.secondary)
+        ScrollView{
+            LazyVGrid(columns: columns, spacing: 15) {
+                ForEach(viewModel.products) { product in
+                    ProductCell(product: product){
+                        print("\(product.name) sepete eklenecek")
+                    }
                 }
             }
+            .padding()
         }
         .navigationTitle(viewModel.category.name)
         .brandNavigationBar()
