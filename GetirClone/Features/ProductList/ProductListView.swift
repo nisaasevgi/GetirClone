@@ -30,6 +30,7 @@ struct ProductListView: View {
             }
         }
         .navigationTitle(viewModel.category.name)
+        .brandNavigationBar()
         .overlay{
             if let message = viewModel.errorMessage {
                 Text(message)
