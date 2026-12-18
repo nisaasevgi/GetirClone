@@ -51,4 +51,5 @@ struct HomeView: View {
 }
 #Preview {
     HomeView()
+        .environment(CartStore())
 }

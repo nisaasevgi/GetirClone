@@ -9,6 +9,7 @@ import SwiftUI
 
 struct ProductListView: View {
     @State private var viewModel: ProductListViewModel
+    @Environment(CartStore.self) private var cart
     
     
     private let columns = [
@@ -26,7 +27,7 @@ struct ProductListView: View {
             LazyVGrid(columns: columns, spacing: 15) {
                 ForEach(viewModel.products) { product in
                     ProductCell(product: product){
-                        print("\(product.name) sepete eklenecek")
+                        cart.add(product)
                     }
                 }
             }
@@ -34,6 +35,15 @@ struct ProductListView: View {
         }
         .navigationTitle(viewModel.category.name)
         .brandNavigationBar()
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                HStack(spacing: 4){
+                    Image(systemName: "cart.fill")
+                    Text("\(cart.totalCount)")
+                }
+                .foregroundStyle(.white)
+            }
+        }
         .overlay{
             if let message = viewModel.errorMessage {
                 Text(message)
@@ -50,4 +60,5 @@ struct ProductListView: View {
     NavigationStack {
             ProductListView(category: Category(id: 1, name: "İçecekler", icon: "cup.and.saucer.fill"))
         }
+    .environment(CartStore())
     }
