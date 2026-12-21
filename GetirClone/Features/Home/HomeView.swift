@@ -9,8 +9,11 @@ import SwiftUI
 
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
+    @Environment(CartStore.self) private var cart
+    @State private var isCartPresented = false
     
     private let columns = [
+        GridItem(.flexible()),
         GridItem(.flexible()),
         GridItem(.flexible()),
         GridItem(.flexible())
@@ -47,6 +50,22 @@ struct HomeView: View {
             }
         }
         .tint(.white)
+        .safeAreaInset(edge: .bottom){
+            if cart.totalCount > 0 {
+                Button{
+                    isCartPresented = true
+                } label: {
+                    CartBar(count: cart.totalCount, total: cart.totalPrice)
+                    
+                }
+                .buttonStyle(.plain)
+                .transition(.move(edge: .bottom).combined(with: .opacity))
+            }
+        }
+        .animation(.snappy, value: cart.totalCount > 0)
+        .sheet(isPresented: $isCartPresented){
+            CartView()
+        }
     }
 }
 #Preview {

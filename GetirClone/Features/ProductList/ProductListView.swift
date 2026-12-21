@@ -20,45 +20,41 @@ struct ProductListView: View {
     init(category: Category){
         self.viewModel = ProductListViewModel(category: category)
     }
- 
+    
     
     var body: some View {
         ScrollView{
             LazyVGrid(columns: columns, spacing: 15) {
                 ForEach(viewModel.products) { product in
-                    ProductCell(product: product){
-                        cart.add(product)
-                    }
+                    
+                    ProductCell(
+                        product: product,
+                        quantity: cart.quantity(of: product),
+                        canAdd: cart.canAdd(product),
+                        onAdd: {cart.add(product)},
+                        onRemove: {cart.remove(product)}
+                    )
+                }
+                .padding()
+            }
+            .navigationTitle(viewModel.category.name)
+            .brandNavigationBar()
+            .overlay{
+                if let message = viewModel.errorMessage {
+                    Text(message)
+                        .foregroundStyle(.red)
                 }
             }
-            .padding()
-        }
-        .navigationTitle(viewModel.category.name)
-        .brandNavigationBar()
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                HStack(spacing: 4){
-                    Image(systemName: "cart.fill")
-                    Text("\(cart.totalCount)")
-                }
-                .foregroundStyle(.white)
+            .onAppear{
+                viewModel.load()
             }
-        }
-        .overlay{
-            if let message = viewModel.errorMessage {
-                Text(message)
-                    .foregroundStyle(.red)
-            }
-        }
-        .onAppear{
-            viewModel.load()
         }
     }
-}
-
-#Preview {
-    NavigationStack {
+    
+    #Preview {
+        NavigationStack {
             ProductListView(category: Category(id: 1, name: "İçecekler", icon: "cup.and.saucer.fill"))
         }
-    .environment(CartStore())
+        .environment(CartStore())
     }
+}

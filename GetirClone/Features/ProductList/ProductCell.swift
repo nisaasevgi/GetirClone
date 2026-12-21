@@ -9,31 +9,32 @@ import SwiftUI
 
 struct ProductCell: View {
     let product: Product
+    let quantity: Int
+    let canAdd: Bool
     let onAdd: () -> Void
+    let onRemove: () -> Void
 
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
+            
             ZStack(alignment: .topTrailing){
-                Image(systemName: product.icon)
-                    .font(.system(size:40))
-                    .foregroundStyle(Color.brandPurple)
+                Text(product.icon)
+                    .font(.system(size: 48))
                     .frame(maxWidth: .infinity)
-                    .frame(height: 100)
-                    .background(Color.brandPurple.opacity(0.1))
-                    .clipShape(RoundedRectangle(cornerRadius:10))
+                    .frame(height: 110)
+                    .background(Color.brandPurple.opacity(0.08))
+                    .clipShape(RoundedRectangle(cornerRadius: 12))
                 
-                Button(action: onAdd){
-                    Image(systemName: "plus")
-                        .font(.headline)
-                        .foregroundStyle(Color.brandPurple)
-                        .frame(width: 30, height: 30)
-                        .background(.white)
-                        .clipShape(RoundedRectangle(cornerRadius: 10))
-                        .shadow(color: .black.opacity(0.1), radius: 4, y: 2)
-                    
-                }
-                .padding(5)
+                Group{
+                    if quantity == 0 {
+                        addButton
+                    } else {
+                        QuantityStepper(quantity: quantity, canAdd: canAdd, onAdd: onAdd, onRemove: onRemove)
+                    }
+                }.padding(10)
             }
+            .animation(.snappy, value: quantity)
+            
             Text(product.price, format: .currency(code: "TRY"))
                 .font(.headline)
                 .foregroundStyle(Color.brandPurple)
@@ -43,13 +44,32 @@ struct ProductCell: View {
                 .lineLimit(2)
         }
     }
+    private var addButton: some View {
+        Button(action: onAdd){
+            Image(systemName: "plus")
+                .font(.headline)
+                .foregroundStyle(Color.brandPurple)
+                .frame(width: 32, height: 32)
+                .background(.white)
+                .clipShape(RoundedRectangle(cornerRadius:10))
+                .shadow(color: .black.opacity(0.1), radius: 5, y:2)
+        }
+        .disabled(!canAdd)
+        .opacity(canAdd ? 1 : 0.5)
+    }
 }
 
+
 #Preview {
-    ProductCell(
-           product: Product(id: 1, name: "Su 0,5 L", price: 12.5, categoryId: 1, stock: 20, icon: "drop.fill"),
-           onAdd: { print("Eklendi") }
-       )
-       .frame(width: 170)
-       .padding()
-   }
+    HStack(spacing: 16) {
+        ProductCell(
+            product: Product(id: 1, name: "Su 0,5 L", price: 12.5, categoryId: 1, stock: 20, icon: "drop.fill"),
+            quantity: 0, canAdd: true, onAdd: {}, onRemove: {}
+        )
+        ProductCell(
+            product: Product(id: 5, name: "Cips", price: 40, categoryId: 2, stock: 2, icon: "leaf.fill"),
+            quantity: 2, canAdd: false, onAdd: {}, onRemove: {}
+        )
+    }
+    .padding()
+}

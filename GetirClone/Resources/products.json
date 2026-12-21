@@ -1,17 +1,58 @@
 
 {
   "categories": [
-    { "id": 1, "name": "İçecekler", "icon": "cup.and.saucer.fill" },
-    { "id": 2, "name": "Atıştırmalık", "icon": "birthday.cake.fill" },
-    { "id": 3, "name": "Fırından", "icon": "takeoutbag.and.cup.and.straw.fill" }
+      { "id": 1, "name": "İçecekler", "icon": "🥤" },
+          { "id": 2, "name": "Atıştırmalık", "icon": "🍿" },
+          { "id": 3, "name": "Fırından", "icon": "🥐" },
+          { "id": 4, "name": "Meyve & Sebze", "icon": "🍎" },
+          { "id": 5, "name": "Süt & Kahvaltı", "icon": "🧀" },
+          { "id": 6, "name": "Temel Gıda", "icon": "🍝" },
+          { "id": 7, "name": "Dondurma", "icon": "🍦" },
+          { "id": 8, "name": "Temizlik", "icon": "🧼" }
   ],
   "products": [
-    { "id": 1, "name": "Su 0,5 L", "price": 12.5, "categoryId": 1, "stock": 20, "icon": "drop.fill" },
-    { "id": 2, "name": "Kola 1 L", "price": 45.0, "categoryId": 1, "stock": 8, "icon": "bubbles.and.sparkles.fill" },
-    { "id": 3, "name": "Ayran", "price": 22.0, "categoryId": 1, "stock": 3, "icon": "cup.and.saucer.fill" },
-    { "id": 4, "name": "Çikolata", "price": 35.0, "categoryId": 2, "stock": 10, "icon": "square.grid.3x3.fill" },
-    { "id": 5, "name": "Cips", "price": 40.0, "categoryId": 2, "stock": 2, "icon": "leaf.fill" },
-    { "id": 6, "name": "Ekmek", "price": 15.0, "categoryId": 3, "stock": 30, "icon": "takeoutbag.and.cup.and.straw.fill" },
-    { "id": 7, "name": "Simit", "price": 20.0, "categoryId": 3, "stock": 12, "icon": "circle.dotted" }
-  ]
-}
+      { "id": 1, "name": "Su 0,5 L", "price": 12.5, "categoryId": 1, "stock": 20, "icon": "💧" },
+      { "id": 2, "name": "Kola 1 L", "price": 45.0, "categoryId": 1, "stock": 8, "icon": "🥤" },
+      { "id": 3, "name": "Ayran 300 ml", "price": 22.0, "categoryId": 1, "stock": 3, "icon": "🥛" },
+      { "id": 4, "name": "Portakal Suyu 1 L", "price": 65.0, "categoryId": 1, "stock": 10, "icon": "🧃" },
+      { "id": 5, "name": "Soğuk Kahve", "price": 55.0, "categoryId": 1, "stock": 6, "icon": "☕" },
+      { "id": 6, "name": "Maden Suyu", "price": 15.0, "categoryId": 1, "stock": 25, "icon": "🫧" },
+
+      { "id": 7, "name": "Çikolata", "price": 35.0, "categoryId": 2, "stock": 10, "icon": "🍫" },
+      { "id": 8, "name": "Cips", "price": 40.0, "categoryId": 2, "stock": 2, "icon": "🥔" },
+      { "id": 9, "name": "Patlamış Mısır", "price": 30.0, "categoryId": 2, "stock": 12, "icon": "🍿" },
+      { "id": 10, "name": "Bisküvi", "price": 25.0, "categoryId": 2, "stock": 15, "icon": "🍪" },
+      { "id": 11, "name": "Karışık Kuruyemiş", "price": 90.0, "categoryId": 2, "stock": 5, "icon": "🥜" },
+
+      { "id": 12, "name": "Ekmek", "price": 15.0, "categoryId": 3, "stock": 30, "icon": "🍞" },
+      { "id": 13, "name": "Simit", "price": 20.0, "categoryId": 3, "stock": 12, "icon": "🥯" },
+      { "id": 14, "name": "Kruvasan", "price": 45.0, "categoryId": 3, "stock": 6, "icon": "🥐" },
+      { "id": 15, "name": "Poğaça", "price": 25.0, "categoryId": 3, "stock": 8, "icon": "🫓" },
+      { "id": 16, "name": "Pasta Dilimi", "price": 85.0, "categoryId": 3, "stock": 4, "icon": "🍰" },
+
+      { "id": 17, "name": "Muz 1 kg", "price": 75.0, "categoryId": 4, "stock": 10, "icon": "🍌" },
+      { "id": 18, "name": "Elma 1 kg", "price": 45.0, "categoryId": 4, "stock": 15, "icon": "🍎" },
+      { "id": 19, "name": "Domates 1 kg", "price": 40.0, "categoryId": 4, "stock": 20, "icon": "🍅" },
+      { "id": 20, "name": "Avokado", "price": 35.0, "categoryId": 4, "stock": 0, "icon": "🥑" },
+      { "id": 21, "name": "Çilek 250 g", "price": 70.0, "categoryId": 4, "stock": 5, "icon": "🍓" },
+
+      { "id": 22, "name": "Süt 1 L", "price": 38.0, "categoryId": 5, "stock": 20, "icon": "🥛" },
+      { "id": 23, "name": "Yumurta 10'lu", "price": 85.0, "categoryId": 5, "stock": 8, "icon": "🥚" },
+      { "id": 24, "name": "Beyaz Peynir", "price": 150.0, "categoryId": 5, "stock": 6, "icon": "🧀" },
+      { "id": 25, "name": "Bal", "price": 220.0, "categoryId": 5, "stock": 3, "icon": "🍯" },
+      { "id": 26, "name": "Tereyağı", "price": 130.0, "categoryId": 5, "stock": 7, "icon": "🧈" },
+
+      { "id": 27, "name": "Makarna", "price": 30.0, "categoryId": 6, "stock": 25, "icon": "🍝" },
+      { "id": 28, "name": "Pirinç 1 kg", "price": 70.0, "categoryId": 6, "stock": 15, "icon": "🍚" },
+      { "id": 29, "name": "Zeytinyağı 1 L", "price": 380.0, "categoryId": 6, "stock": 4, "icon": "🫒" },
+      { "id": 30, "name": "Un 1 kg", "price": 40.0, "categoryId": 6, "stock": 12, "icon": "🌾" },
+
+      { "id": 31, "name": "Külah Dondurma", "price": 35.0, "categoryId": 7, "stock": 10, "icon": "🍦" },
+      { "id": 32, "name": "Kutu Dondurma", "price": 120.0, "categoryId": 7, "stock": 5, "icon": "🍨" },
+      { "id": 33, "name": "Buz", "price": 20.0, "categoryId": 7, "stock": 30, "icon": "🧊" },
+
+      { "id": 34, "name": "Bulaşık Deterjanı", "price": 95.0, "categoryId": 8, "stock": 8, "icon": "🧽" },
+      { "id": 35, "name": "Sabun", "price": 30.0, "categoryId": 8, "stock": 20, "icon": "🧼" },
+      { "id": 36, "name": "Kağıt Havlu", "price": 110.0, "categoryId": 8, "stock": 10, "icon": "🧻" }
+    ]
+  }

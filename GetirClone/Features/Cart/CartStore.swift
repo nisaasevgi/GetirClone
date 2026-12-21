@@ -25,21 +25,23 @@ final class CartStore{
         items.first { $0.product.id == product.id}?.quantity ?? 0
     }
     
+    func canAdd(_ product: Product) -> Bool{
+        quantity(of: product) < product.stock
+    }
+    
     func add(_ product: Product){
+        guard canAdd(product) else {
+            print("Stok yetersiz: \(product.name)")
+            return
+        }
+    
         if let index = items.firstIndex(where: {$0.product.id == product.id}){
             //ürün sepetteyse adedini arttır
-            guard items[index].quantity < product.stock else{
-                print("Stok yetersiz: \(product.name)")
-                return
-            }
             items[index].quantity += 1
+            
             
         } else {
             //ürün sepette yoksa yeni satır ekliyorum
-            guard product.stock > 0 else{
-                print("Stok yok: \(product.name)")
-                return
-            }
             items.append(CartItem(product: product, quantity: 1))
         }
     }

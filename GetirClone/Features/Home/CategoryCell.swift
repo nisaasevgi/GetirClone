@@ -12,12 +12,11 @@ struct CategoryCell: View {
     
     var body: some View {
         VStack(spacing: 10){
-            Image(systemName: category.icon)
-                .font(.title)
-                .foregroundStyle(Color.brandPurple)
-                .frame(width:70, height:70)
-                .background(Color.brandPurple.opacity(0.2))
-                .clipShape(RoundedRectangle(cornerRadius: 16))
+            Text(category.icon)
+                .font(.system(size: 34))
+                    .frame(width: 72, height: 72)
+                    .background(Color.brandPurple.opacity(0.1))
+                    .clipShape(RoundedRectangle(cornerRadius: 16))
             
             Text(category.name)
                 .font(.caption)
@@ -29,5 +28,5 @@ struct CategoryCell: View {
 }
 
 #Preview {
-    CategoryCell(category: Category(id: 1, name: "İçecekler", icon: "cup.and.saucer.fill"))
+    CategoryCell(category: Category(id: 1, name: "İçecekler", icon: "🥤"))
     }
