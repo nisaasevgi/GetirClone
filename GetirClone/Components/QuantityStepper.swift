@@ -33,6 +33,7 @@ struct QuantityStepper: View {
         .foregroundStyle(.white)
         .background(Color.brandPurple)
         .clipShape(RoundedRectangle(cornerRadius: 8))
+        .buttonStyle(.borderless)
     }
 }
 

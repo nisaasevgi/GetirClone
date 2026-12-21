@@ -13,7 +13,15 @@ struct CartView: View {
 
     var body: some View {
         NavigationStack {
-            Text("Sepette \(cart.totalCount) ürün var")
+            List(cart.items) { item in
+                CartRow(
+                    item: item,
+                    canAdd: cart.canAdd(item.product),
+                    onAdd: { cart.add(item.product)},
+                    onRemove: {cart.remove(item.product)}
+                )
+            }
+            .listStyle(.plain)
                 .navigationTitle("Sepet")
                 .brandNavigationBar()
                 .toolbar {
