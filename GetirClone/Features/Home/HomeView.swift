@@ -12,12 +12,7 @@ struct HomeView: View {
     @Environment(CartStore.self) private var cart
     @State private var isCartPresented = false
     
-    private let columns = [
-        GridItem(.flexible()),
-        GridItem(.flexible()),
-        GridItem(.flexible()),
-        GridItem(.flexible())
-    ]
+    private let columns = Array(repeating: GridItem(.flexible(), alignment: .top), count: 4)
     
     var body: some View {
         NavigationStack {

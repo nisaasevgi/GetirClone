@@ -22,6 +22,9 @@ struct CartView: View {
                 )
             }
             .listStyle(.plain)
+            .safeAreaInset(edge: .bottom) {
+                checkoutSection
+            }
                 .navigationTitle("Sepet")
                 .brandNavigationBar()
                 .toolbar {
@@ -33,6 +36,31 @@ struct CartView: View {
                 }
         }
         .tint(.white)
+    }
+    private var checkoutSection: some View{
+        VStack(spacing: 12){
+            HStack{
+                Text("Toplam")
+                    .foregroundStyle(.secondary)
+                Spacer()
+                Text(cart.totalPrice, format: .currency(code: "TRY"))
+                    .font(.headline)
+                
+            }
+            Button {}
+            label: {
+                Text("Siparişi ver")
+                    .font(.headline)
+                    .foregroundStyle(.white)
+                    .frame(maxWidth: .infinity)
+                    .padding()
+                    .background(Color.brandPurple)
+                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    
+            }
+        }
+        .padding()
+        .background(.background)
     }
 }
 
