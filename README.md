@@ -4,7 +4,14 @@ Getir'in market akışından ilham alarak SwiftUI ile geliştirdiğim bir iOS uy
 
 Bu projeye bir tasarımı kopyalamak için değil, **gerçek bir uygulamanın arka planında neler döndüğünü öğrenmek** için başladım: Veri nereden geliyor, sepet farklı ekranlarda nasıl aynı kalıyor, stok bitince ne oluyor, bir şey ters gidince uygulama nasıl davranıyor?
 
-> 🚧 **Durum:** Geliştirme devam ediyor. Her aşamayı bitirdikçe bu sayfayı güncelliyorum.
+>**Durum:** Geliştirme devam ediyor. Her aşamayı bitirdikçe bu sayfayı güncelliyorum.
+
+## Ekran Görüntüleri
+
+<p>
+  <img src="Screenshots/home.png" width="250">
+  <img src="Screenshots/cart.png" width="250">
+</p>
 
 ## Neler yapılabiliyor?
 
