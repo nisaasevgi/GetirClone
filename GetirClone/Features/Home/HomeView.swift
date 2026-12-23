@@ -10,6 +10,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var viewModel = HomeViewModel()
     @Environment(CartStore.self) private var cart
+    @Environment(OrderStore.self) private var orders
     @State private var isCartPresented = false
     
     private let columns = Array(repeating: GridItem(.flexible(), alignment: .top), count: 4)
@@ -46,18 +47,26 @@ struct HomeView: View {
         }
         .tint(.white)
         .safeAreaInset(edge: .bottom){
-            if cart.totalCount > 0 {
-                Button{
-                    isCartPresented = true
-                } label: {
-                    CartBar(count: cart.totalCount, total: cart.totalPrice)
-                    
+            VStack(spacing: 10){
+                if let order = orders.currentOrder {
+                    OrderBanner(order: order)
+                        .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
-                .buttonStyle(.plain)
-                .transition(.move(edge: .bottom).combined(with: .opacity))
+                if cart.totalCount > 0 {
+                    Button{
+                        isCartPresented = true
+                    } label: {
+                        CartBar(count: cart.totalCount, total: cart.totalPrice)
+                        
+                    }
+                    .buttonStyle(.plain)
+                    .transition(.move(edge: .bottom).combined(with: .opacity))
+                }
             }
+            
         }
         .animation(.snappy, value: cart.totalCount > 0)
+        .animation(.snappy, value: orders.currentOrder?.id)
         .sheet(isPresented: $isCartPresented){
             CartView()
         }
@@ -66,4 +75,5 @@ struct HomeView: View {
 #Preview {
     HomeView()
         .environment(CartStore())
+        .environment(OrderStore())
 }

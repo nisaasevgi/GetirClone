@@ -14,6 +14,11 @@ struct Order: Identifiable{
     let createdAt = Date() //şuanki tarih
     private(set) var status: OrderStatus = .preparing //status doğrudan değiştirilemez
     
+    init(items: [CartItem], totalPrice: Double){
+        self.items = items
+        self.totalPrice = totalPrice
+    }
+    
     mutating func advance() {
         guard let nextStatus = status.next else { return }
         status = nextStatus

@@ -9,6 +9,7 @@ import SwiftUI
 
 struct CartView: View {
     @Environment(CartStore.self) private var cart
+    @Environment(OrderStore.self) private var orders
     @Environment(\.dismiss) private var dismiss
     @State private var isClearConfirmPresented = false
 
@@ -78,7 +79,10 @@ struct CartView: View {
                     .font(.headline)
                 
             }
-            Button {}
+            Button {
+                orders.placeOrder(from: cart)
+                dismiss()
+            }
             label: {
                 Text("Siparişi ver")
                     .font(.headline)
@@ -115,9 +119,11 @@ struct CartView: View {
     cart.add(Product(id: 17, name: "Muz 1 kg", price: 75, categoryId: 4, stock: 10, icon: "🍌"))
     return CartView()
         .environment(cart)
+        .environment(OrderStore())
 }
 
 #Preview("Boş sepet") {
     CartView()
         .environment(CartStore())
+        .environment(OrderStore())
 }
