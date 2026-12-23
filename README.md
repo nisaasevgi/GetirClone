@@ -11,8 +11,8 @@ Bu projeye bir tasarımı kopyalamak için değil, **gerçek bir uygulamanın ar
 - [x] Kategorileri ızgara görünümünde listeleme
 - [x] Bir kategoriye dokununca o kategorinin ürünlerini görme
 - [x] Ürünü sepete ekleme (stoktan fazlası eklenemiyor)
-- [ ] Ürün kartında adet artırıp azaltma (`− 1 +`)
-- [ ] Sepet ekranı
+- [x] Ürün kartında adet artırıp azaltma (`− 1 +`)
+- [x] Sepet ekranı
 - [ ] Sipariş takibi (Hazırlanıyor → Yolda → Teslim edildi)
 - [ ] Verinin "internetten geliyormuş gibi" yüklenmesi (async/await)
 - [ ] Testler ve otomatik test kontrolü (CI)
