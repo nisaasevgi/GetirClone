@@ -10,33 +10,64 @@ import SwiftUI
 struct CartView: View {
     @Environment(CartStore.self) private var cart
     @Environment(\.dismiss) private var dismiss
+    @State private var isClearConfirmPresented = false
 
     var body: some View {
         NavigationStack {
-            List(cart.items) { item in
-                CartRow(
-                    item: item,
-                    canAdd: cart.canAdd(item.product),
-                    onAdd: { cart.add(item.product)},
-                    onRemove: {cart.remove(item.product)}
-                )
+            Group{
+                if cart.items.isEmpty {
+                    emptyState
+                } else {
+                    cartList
+                }
             }
-            .listStyle(.plain)
-            .safeAreaInset(edge: .bottom) {
-                checkoutSection
-            }
-                .navigationTitle("Sepet")
-                .brandNavigationBar()
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading){
-                        Button("Kapat"){
-                            dismiss()
+            .navigationTitle("Sepet")
+            .brandNavigationBar()
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading){
+                    Button("Kapat"){
+                        dismiss()
+                    }
+                }
+                if !cart.items.isEmpty {
+                    ToolbarItem(placement: .topBarTrailing){
+                        Button{
+                            isClearConfirmPresented = true
+                        } label: {
+                            Image(systemName: "trash")
                         }
                     }
                 }
+            }
+            .confirmationDialog(
+                "Sepet boşaltılsın mı?",
+                isPresented: $isClearConfirmPresented,
+                titleVisibility: .visible
+            ) {
+                Button("Sepeti boşalt", role: .destructive){
+                    cart.removeAll()
+                }
+            }
         }
         .tint(.white)
     }
+    
+            private var cartList: some View{
+                List(cart.items) { item in
+                    CartRow(
+                        item: item,
+                        canAdd: cart.canAdd(item.product),
+                        onAdd: { cart.add(item.product)},
+                        onRemove: {cart.remove(item.product)}
+                    )
+                }
+                .listStyle(.plain)
+                .safeAreaInset(edge: .bottom) {
+                    checkoutSection
+                }
+                
+            }
+    
     private var checkoutSection: some View{
         VStack(spacing: 12){
             HStack{
@@ -62,9 +93,31 @@ struct CartView: View {
         .padding()
         .background(.background)
     }
+    
+    private var emptyState: some View{
+        ContentUnavailableView{
+            Label("Sepetin boş", systemImage: "cart")
+            
+        }description: {
+            Text("Ürün eklendikçe burada görünücek.")
+        } actions: {
+            Button("Alışverişe başla"){
+                dismiss()
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(Color.brandPurple)
+        }
+    }
+}
+#Preview("Dolu sepet") {
+    let cart = CartStore()
+    cart.add(Product(id: 7, name: "Çikolata", price: 35, categoryId: 2, stock: 10, icon: "🍫"))
+    cart.add(Product(id: 17, name: "Muz 1 kg", price: 75, categoryId: 4, stock: 10, icon: "🍌"))
+    return CartView()
+        .environment(cart)
 }
 
-#Preview {
+#Preview("Boş sepet") {
     CartView()
         .environment(CartStore())
 }

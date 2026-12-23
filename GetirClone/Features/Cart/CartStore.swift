@@ -56,4 +56,7 @@ final class CartStore{
             items.remove(at: index)
         }
     }
+    func removeAll(){
+        items.removeAll()
+    }
 }
