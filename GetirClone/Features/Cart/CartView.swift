@@ -62,7 +62,7 @@ struct CartView: View {
                         onRemove: {cart.remove(item.product)}
                     )
                 }
-                .listStyle(.plain)
+                .listStyle(.grouped)
                 .safeAreaInset(edge: .bottom) {
                     checkoutSection
                 }
@@ -90,7 +90,7 @@ struct CartView: View {
                     .frame(maxWidth: .infinity)
                     .padding()
                     .background(Color.brandPurple)
-                    .clipShape(RoundedRectangle(cornerRadius: 10))
+                    .clipShape(RoundedRectangle(cornerRadius: 28))
                     
             }
         }

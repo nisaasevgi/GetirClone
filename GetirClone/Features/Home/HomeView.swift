@@ -12,6 +12,7 @@ struct HomeView: View {
     @Environment(CartStore.self) private var cart
     @Environment(OrderStore.self) private var orders
     @State private var isCartPresented = false
+    @State private var isTrackingPresented = false
     
     private let columns = Array(repeating: GridItem(.flexible(), alignment: .top), count: 4)
     
@@ -49,7 +50,12 @@ struct HomeView: View {
         .safeAreaInset(edge: .bottom){
             VStack(spacing: 10){
                 if let order = orders.currentOrder {
-                    OrderBanner(order: order)
+                    Button {
+                        isTrackingPresented = true
+                    } label: {
+                        OrderBanner(order: order)
+                    }
+                    .buttonStyle(.plain)
                         .transition(.move(edge: .bottom).combined(with: .opacity))
                 }
                 if cart.totalCount > 0 {
@@ -70,6 +76,7 @@ struct HomeView: View {
         .sheet(isPresented: $isCartPresented){
             CartView()
         }
+        .sheet(isPresented: $isTrackingPresented) {OrderTrackingView()}
     }
 }
 #Preview {

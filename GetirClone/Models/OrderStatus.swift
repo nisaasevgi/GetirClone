@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum OrderStatus {
+enum OrderStatus:Int, CaseIterable {
     case preparing
     case onTheWay
     case delivered
