@@ -32,6 +32,10 @@ final class OrderStore{
                 if Task.isCancelled { return }
                 currentOrder?.advance()
             }
+            
+            try? await Task.sleep(for: .seconds(3))
+            if Task.isCancelled { return }
+            currentOrder = nil
         }
     }
 }

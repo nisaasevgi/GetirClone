@@ -29,6 +29,11 @@ struct OrderTrackingView: View {
             }
         }
         .tint(.white)
+        .onChange(of: orders.currentOrder == nil){ _, isEmpty in
+            if isEmpty {
+                dismiss()
+            }
+        }
         
     }
     private func tracking(for order: Order) -> some View {
