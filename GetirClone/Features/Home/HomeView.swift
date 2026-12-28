@@ -19,6 +19,10 @@ struct HomeView: View {
     var body: some View {
         NavigationStack {
             ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                        Text("Kategoriler")
+                        .font(.title3)
+
                 LazyVGrid(columns: columns, spacing: 20) {
                     ForEach(viewModel.categories){ category in
                         NavigationLink(value: category){
@@ -27,12 +31,22 @@ struct HomeView: View {
                         .buttonStyle(.plain)
                         
                     }
-                    
+                }
                 }
                 .padding()
             }
+            .safeAreaInset(edge: .top, spacing: 0) {
+                AddressBar(label: "ev", address: "Ankara", deliveryTime: "10-15 dk")
+            }
             .navigationTitle("Kategoriler")
             .brandNavigationBar()
+            .toolbar {
+                ToolbarItem(placement: .principal){//tam ortada
+                    Text("Market")
+                        .font(.title2.weight(.heavy))
+                        .foregroundStyle(Color.brandYellow)
+                }
+            }
             .navigationDestination(for: Category.self) { category in
                 ProductListView(category: category)
             }
