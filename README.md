@@ -11,6 +11,7 @@ Bu projeye bir tasarımı kopyalamak için değil, **gerçek bir uygulamanın ar
 <p>
   <img src="Screenshots/home.png" width="250">
   <img src="Screenshots/cart.png" width="250">
+  <img src="Screenshots/tracking.png" width="250">
 </p>
 
 ## Neler yapılabiliyor?
@@ -20,7 +21,7 @@ Bu projeye bir tasarımı kopyalamak için değil, **gerçek bir uygulamanın ar
 - [x] Ürünü sepete ekleme (stoktan fazlası eklenemiyor)
 - [x] Ürün kartında adet artırıp azaltma (`− 1 +`)
 - [x] Sepet ekranı
-- [ ] Sipariş takibi (Hazırlanıyor → Yolda → Teslim edildi)
+- [x] Sipariş takibi (Hazırlanıyor → Yolda → Teslim edildi)
 - [ ] Verinin "internetten geliyormuş gibi" yüklenmesi (async/await)
 - [ ] Testler ve otomatik test kontrolü (CI)
 
