@@ -9,24 +9,39 @@ import SwiftUI
 
 struct CategoryCell: View {
     let category: Category
+    let productCount: Int
     
     var body: some View {
-        VStack(spacing: 10){
-            Text(category.icon)
-                .font(.system(size: 34))
-                    .frame(width: 72, height: 72)
-                    .background(Color.brandPurple.opacity(0.1))
-                    .clipShape(RoundedRectangle(cornerRadius: 16))
+        ZStack(alignment: .bottomTrailing){
             
-            Text(category.name)
-                .font(.caption)
-                .foregroundStyle(.primary)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
+            Color.cardBackground
+            
+            Text(category.icon)
+                .font(.system(size: 60))
+                .offset(x: 10, y:10)
+            
+            VStack(alignment: .leading, spacing: 2){
+                Text(category.name)
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                Text("(\(productCount))")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+            .padding(10)
+            .frame(maxWidth: .infinity,maxHeight: .infinity,alignment: .topLeading)
         }
+        .aspectRatio(1, contentMode: .fit)//genişlik yükseklik oranı 1 yani kare
+        .clipShape(RoundedRectangle(cornerRadius: 20))
     }
 }
 
 #Preview {
-    CategoryCell(category: Category(id: 1, name: "İçecekler", icon: "🥤"))
-    }
+    CategoryCell(
+        category: Category(id: 1, name: "İçecekler", icon: "🥤"),
+        productCount: 6
+    )
+    .frame(width: 120)
+    .padding()
+}

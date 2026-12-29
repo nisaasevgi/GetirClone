@@ -14,7 +14,7 @@ struct HomeView: View {
     @State private var isCartPresented = false
     @State private var isTrackingPresented = false
     
-    private let columns = Array(repeating: GridItem(.flexible(), alignment: .top), count: 4)
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 12), count:3)
     
     var body: some View {
         NavigationStack {
@@ -23,10 +23,13 @@ struct HomeView: View {
                         Text("Kategoriler")
                         .font(.title3)
 
-                LazyVGrid(columns: columns, spacing: 20) {
+                LazyVGrid(columns: columns, spacing: 10) {
                     ForEach(viewModel.categories){ category in
                         NavigationLink(value: category){
-                            CategoryCell(category: category)
+                            CategoryCell(
+                                category: category,
+                                productCount: viewModel.productCount(for: category)
+                            )
                         }
                         .buttonStyle(.plain)
                         

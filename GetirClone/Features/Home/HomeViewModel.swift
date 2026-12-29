@@ -15,6 +15,8 @@ final class HomeViewModel {
     var categories: [Category] = []
     var errorMessage: String?
     
+    private var productCounts: [Int : Int] = [:]
+    
     //veriyi getiren servis
     private let service: ProductService
     
@@ -27,8 +29,14 @@ final class HomeViewModel {
         do {
             let catalog = try service.loadCatalog()
             categories = catalog.categories
+            productCounts = Dictionary(grouping: catalog.products, by: { $0.categoryId })
+                .mapValues{ $0.count }
         } catch {
             errorMessage = "Kategoriler yüklenmedi."
         }
+    }
+    
+    func productCount(for category: Category) -> Int {
+        productCounts[category.id] ?? 0
     }
 }
