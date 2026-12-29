@@ -9,9 +9,18 @@ Bu projeye bir tasarımı kopyalamak için değil, **gerçek bir uygulamanın ar
 ## Ekran Görüntüleri
 
 <p>
-  <img src="Screenshots/home.png" width="250">
-  <img src="Screenshots/cart.png" width="250">
-  <img src="Screenshots/tracking.png" width="250">
+  <img src="Screenshots/home.jpg" width="250">
+  <img src="Screenshots/cart.jpg" width="250">
+  <img src="Screenshots/tracking.jpg" width="250">
+</p>
+
+## Gelişim: Önce / Sonra
+
+İlk sürümden bu yana ana sayfa şöyle değişti:
+
+<p>
+  <img src="Screenshots/v1/home.png" width="250">
+  <img src="Screenshots/home.jpg" width="250">
 </p>
 
 ## Neler yapılabiliyor?
