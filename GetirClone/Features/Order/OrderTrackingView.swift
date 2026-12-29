@@ -58,7 +58,7 @@ struct OrderTrackingView: View {
 
 #Preview {
     let cart = CartStore()
-    cart.add(Product(id: 7, name: "Çikolata", price: 35, categoryId: 2, stock: 10, icon: "🍫"))
+    cart.add(Product(id: 7, name: "Çikolata",unit: "80 g", price: 35, categoryId: 2, stock: 10, icon: "🍫"))
     let orders = OrderStore()
     orders.placeOrder(from: cart)
     return OrderTrackingView()

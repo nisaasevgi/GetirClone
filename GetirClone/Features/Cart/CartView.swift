@@ -115,8 +115,8 @@ struct CartView: View {
 }
 #Preview("Dolu sepet") {
     let cart = CartStore()
-    cart.add(Product(id: 7, name: "Çikolata", price: 35, categoryId: 2, stock: 10, icon: "🍫"))
-    cart.add(Product(id: 17, name: "Muz 1 kg", price: 75, categoryId: 4, stock: 10, icon: "🍌"))
+    cart.add(Product(id: 7, name: "Çikolata",unit:"80 g", price: 35, categoryId: 2, stock: 10, icon: "🍫"))
+    cart.add(Product(id: 17, name: "Muz",unit: "1 kg", price: 75, categoryId: 4, stock: 10, icon: "🍌"))
     return CartView()
         .environment(cart)
         .environment(OrderStore())

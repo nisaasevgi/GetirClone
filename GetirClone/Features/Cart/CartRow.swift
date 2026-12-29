@@ -25,6 +25,10 @@ struct CartRow: View {
                 Text(item.product.name)
                     .font(.subheadline.weight(.semibold))
                 
+                Text(item.product.unit)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                
                 Text(item.totalPrice, format: .currency(code: "TRY"))
                     .font(.subheadline)
                     .foregroundStyle(Color.brandPurple)
@@ -39,7 +43,7 @@ struct CartRow: View {
 #Preview {
     CartRow(
         item: CartItem(
-            product: Product(id: 7, name: "Çikolata", price: 35, categoryId: 2, stock: 10, icon: "🍫"),
+            product: Product(id: 7, name: "Çikolata",unit: "80 g", price: 35, categoryId: 2, stock: 10, icon: "🍫"),
             quantity: 2
         ),
         canAdd: true,

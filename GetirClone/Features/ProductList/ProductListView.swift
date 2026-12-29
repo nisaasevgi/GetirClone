@@ -12,10 +12,8 @@ struct ProductListView: View {
     @Environment(CartStore.self) private var cart
     
     
-    private let columns = [
-        GridItem(.flexible(), spacing: 15),
-        GridItem(.flexible(), spacing: 15)
-    ]
+    private let columns = Array(repeating: GridItem(.flexible(), spacing: 12, alignment: .top), count: 3)
+
     
     init(category: Category){
         self.viewModel = ProductListViewModel(category: category)
@@ -24,9 +22,8 @@ struct ProductListView: View {
     
     var body: some View {
         ScrollView{
-            LazyVGrid(columns: columns, spacing: 15) {
+            LazyVGrid(columns: columns, spacing: 20) {
                 ForEach(viewModel.products) { product in
-                    
                     ProductCell(
                         product: product,
                         quantity: cart.quantity(of: product),
@@ -35,6 +32,7 @@ struct ProductListView: View {
                         onRemove: {cart.remove(product)}
                     )
                 }
+            }
                 .padding()
             }
             .navigationTitle(viewModel.category.name)
@@ -57,4 +55,4 @@ struct ProductListView: View {
         }
         .environment(CartStore())
     }
-}
+

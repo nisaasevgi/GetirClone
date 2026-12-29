@@ -10,6 +10,7 @@ import Foundation
 struct Product: Codable, Identifiable {
     let id: Int
     let name: String
+    let unit: String
     let price: Double
     let categoryId: Int
     let stock: Int
